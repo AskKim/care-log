@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.5 (2026-12-29)
+
+- Export `./vetVisitPacket` subpath via `@askkim/pedigree-host` and `@askkim/offline-pwa-engine`.
+
 ## 0.1.0-alpha.4 (2026-12-29)
 
 - Restore `@askkim/pedigree-host` peer range to `>=0.1.0-alpha.1` and sync `package-lock.json`.
