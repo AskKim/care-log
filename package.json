@@ -1,6 +1,6 @@
 {
   "name": "@askkim/care-log",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "private": false,
   "description": "Care Log entry/view logic (shared by Herd and future Bench cageside UI), Withdrawal Hold Poster, and Veterinary Visit Packet plugin for The Free Pedigree Project.",
   "license": "AGPL-3.0-or-later",
@@ -47,7 +47,7 @@
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
     "lucide-react": ">=0.400.0",
-    "@askkim/pedigree-host": ">=0.1.0-alpha.3"
+    "@askkim/pedigree-host": ">=0.1.0-alpha.1"
   },
   "devDependencies": {
     "typescript": "^5.8.3"

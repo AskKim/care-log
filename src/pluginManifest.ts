@@ -20,7 +20,7 @@ export interface PluginPackageManifest {
 
 export const PLUGIN_MANIFEST: PluginPackageManifest = Object.freeze({
   packageName: '@askkim/care-log',
-  version: '0.1.0-alpha.3',
+  version: '0.1.0-alpha.4',
   moduleId: 'care-log',
   kind: 'panel',
   title: 'Care Log, Withdrawal Hold Poster & Veterinary Visit Packet Plugin',
