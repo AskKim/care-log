@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.3 (2026-12-29)
+
+- Sync package-lock.json with `@askkim/pedigree-host` peer dependency.
+
 ## 0.1.0-alpha.2 (2026-12-29)
 
 - Add @askkim/pedigree-host peerDependency.
