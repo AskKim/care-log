@@ -2,7 +2,7 @@
 
 Care Log plugin for The Free Pedigree Project — consolidating Care Log entry/view logic (formerly Care Journal, renamed to match `care_logs` and avoid confusion with the separate Personal Journal route), the printable **Withdrawal Hold Poster**, and the **Veterinary Visit Packet**.
 
-- **Version:** `0.1.0-alpha.6` (Alpha V1)
+- **Version:** `0.1.0-alpha.7` (Alpha V1)
 - **License:** `AGPL-3.0-or-later` (dual-licensed with `Apache-2.0`; see `NOTICE`)
 - **Included modules:** Care Log (`HerdCareJournal.tsx`, `useHerdCareLogForm.ts`, `WeightTrendSvg.tsx`), `withdrawal-poster` (`WithdrawalPoster.tsx`, `withdrawalHoldPoster.ts`), `vet-visit-packet` (`VetPacketButton.tsx`, `vetVisitPacket.ts`) — 8 source files under `src/plugin/`
 
