@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.6 (2026-12-29)
+
+- Export `./withdrawalHoldPoster` subpath via `@askkim/pedigree-host`.
+
 ## 0.1.0-alpha.5 (2026-12-29)
 
 - Export `./vetVisitPacket` subpath via `@askkim/pedigree-host` and `@askkim/offline-pwa-engine`.
