@@ -1,6 +1,6 @@
 {
   "name": "@askkim/care-log",
-  "version": "0.1.0-alpha.7",
+  "version": "0.1.0-alpha.8",
   "private": false,
   "description": "Care Log entry/view logic (shared by Herd and future Bench cageside UI), Withdrawal Hold Poster, and Veterinary Visit Packet plugin for The Free Pedigree Project.",
   "license": "AGPL-3.0-or-later",
@@ -33,6 +33,10 @@
     "./withdrawalHoldPoster": {
       "types": "./src/withdrawalHoldPoster.ts",
       "import": "./src/withdrawalHoldPoster.ts"
+    },
+    "./WithdrawalPoster": {
+      "types": "./src/WithdrawalPoster.tsx",
+      "import": "./src/WithdrawalPoster.tsx"
     }
   },
   "files": [
