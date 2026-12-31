@@ -1,6 +1,6 @@
 {
   "name": "@askkim/care-log",
-  "version": "0.1.0-alpha.8",
+  "version": "0.1.0-alpha.9",
   "private": false,
   "description": "Care Log entry/view logic (shared by Herd and future Bench cageside UI), Withdrawal Hold Poster, and Veterinary Visit Packet plugin for The Free Pedigree Project.",
   "license": "AGPL-3.0-or-later",

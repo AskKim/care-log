@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.9 (2026-12-31)
+
+- The vet visit packet prints a Contacts table (Vet, Emergency contact, Owner) from saved settings contacts, with blank write-in lines when a field is unset. Every value is escaped as before.
+
 ## 0.1.0-alpha.7 (2026-12-29)
 
 - Sync package-lock.json against live @askkim/pedigree-host@0.1.0-alpha.4.
