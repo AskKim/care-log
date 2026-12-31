@@ -293,16 +293,47 @@ export function buildVetVisitPacketFileName(animal: Animal): string {
   return `vet-visit-packet-${raw || 'animal'}.htm`;
 }
 
+/** One optional saved contact printed on the packet. Any field may be blank. */
+export interface VetPacketContact {
+  name?: string;
+  phone?: string;
+  email?: string;
+  notes?: string;
+}
+
 /**
  * Renders the one-page grayscale-safe Veterinary Visit Packet HTML. Every field and note is escaped.
  */
 export function renderVetVisitPacketHtml(
   packet: VetVisitPacket,
-  options?: { workspaceName?: string }
+  options?: {
+    workspaceName?: string;
+    vetContact?: VetPacketContact;
+    emergencyContact?: VetPacketContact;
+  }
 ): string {
   const e = escapeSafeHtml;
   const s = packet.signalment;
   const workspace = clean(options?.workspaceName);
+
+  // A blank field prints as a write-in line, so the keeper can fill it by hand on paper.
+  const writeInLine = '<span class="fill-line"></span>';
+  const contactCell = (contact?: VetPacketContact): string => {
+    const parts = [
+      clean(contact?.name),
+      clean(contact?.phone),
+      clean(contact?.email),
+      clean(contact?.notes),
+    ].filter((part) => part.length > 0);
+    return parts.length === 0 ? writeInLine : e(parts.join(' · '));
+  };
+  const contactsHtml = [
+    ['Vet', contactCell(options?.vetContact)],
+    ['Emergency contact', contactCell(options?.emergencyContact)],
+    ['Owner', workspace ? e(workspace) : writeInLine],
+  ]
+    .map(([label, value]) => `<tr><th scope="row">${e(label)}</th><td>${value}</td></tr>`)
+    .join('');
 
   const signalmentRows: Array<[string, string]> = [
     ['Name', s.name],
@@ -378,6 +409,7 @@ export function renderVetVisitPacketHtml(
   .signalment table { margin: 0; }
   .empty { margin: 0 0 2px 0; padding: 4px 6px; border: 1px dashed #777777; }
   .notes-box { min-height: 1.1in; border: 1px solid #333333; margin-top: 3px; background: #ffffff; }
+  .fill-line { display: inline-block; min-width: 2.4in; border-bottom: 1px solid #333333; }
   .footer { margin-top: 7px; font-size: 8.5px; color: #333333; }
   .avoid-break { break-inside: avoid; page-break-inside: avoid; }
   @media print { body { print-color-adjust: economy; -webkit-print-color-adjust: economy; } }
@@ -426,6 +458,13 @@ export function renderVetVisitPacketHtml(
     <section class="avoid-break" aria-labelledby="care-heading">
       <h2 id="care-heading">Care Notes — Last 14 Days</h2>
       ${careHtml}
+    </section>
+
+    <section class="avoid-break" aria-labelledby="contacts-heading">
+      <h2 id="contacts-heading">Contacts</h2>
+      <table>
+        <tbody>${contactsHtml}</tbody>
+      </table>
     </section>
 
     <section class="avoid-break" aria-labelledby="owner-notes-heading">
